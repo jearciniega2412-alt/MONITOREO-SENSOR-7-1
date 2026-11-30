@@ -1,0 +1,9 @@
+#!/bin/bash
+FECHA=$(date +"%Y-%m-%d_%H-%M")
+ARCHIVO="/home/arduino/backup_monitoreo_$FECHA.sql"
+
+# Respaldo usando la ruta absoluta
+/usr/bin/mysqldump -u admin_app -p'aux123' Monitoreo_Sensor > $ARCHIVO
+/usr/bin/rclone copy $ARCHIVO sensor:Respaldos/ --config="/home/arduino/.config/rclone/rclone.conf"
+# Borrar el archivo local
+rm $ARCHIVO
